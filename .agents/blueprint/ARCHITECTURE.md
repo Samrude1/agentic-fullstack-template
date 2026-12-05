@@ -17,6 +17,8 @@ graph TD
     A --> H[Static Assets & CDN]
 ```
 
+> **Note for the Bare Template**: The directory structure below describes the target state after running `/init`. The current repository contains only the `.agents/` governance scaffold.
+
 ---
 
 ## 2. Directory Structure & Responsibilities

@@ -49,6 +49,10 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
 EMAIL_FROM="App Name <noreply@yourdomain.com>"
 ```
 
+> **Verified-Domain Sender Required**: A verified-domain sender address must be configured in the `EMAIL_FROM` environment variable. The application will throw a clear error at runtime if this variable is missing.
+
+---
+
 ---
 
 ### Step 2: Central Email Client
@@ -71,9 +75,14 @@ export async function sendEmail({
   to,
   subject,
   react,
-  from = process.env.EMAIL_FROM || 'noreply@example.com',
   replyTo,
+  from: fromOverride,
 }: SendEmailOptions) {
+  const from = fromOverride ?? process.env.EMAIL_FROM;
+  if (!from) {
+    throw new Error('EMAIL_FROM environment variable is required');
+  }
+
   try {
     const { data, error } = await resend.emails.send({
       from,

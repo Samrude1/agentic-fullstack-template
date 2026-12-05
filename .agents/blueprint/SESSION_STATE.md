@@ -1,3 +1,5 @@
+> **TEMPLATE STATUS**: No active session. Run `/save` after `/init` or `/onboard` to populate this file.
+
 # Session State & Handoff (SESSION_STATE.md)
 
 This file acts as the active memory baton between AI agent conversations. It records what was accomplished and defines the immediate starting point for the next session.

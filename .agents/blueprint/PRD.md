@@ -1,3 +1,5 @@
+> **TEMPLATE STATUS**: This PRD is a scaffold. Run `/init` to populate it with your project's actual requirements.
+
 # Product Requirements Document (PRD.md)
 
 This document is the official Product Requirements specification for the project. Update this file whenever features, user stories, API contracts, or acceptance criteria change.

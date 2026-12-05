@@ -36,6 +36,9 @@ Create `.github/workflows/ci.yml`:
 ```yaml
 name: CI Pipeline
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [ main, dev ]
@@ -51,6 +54,8 @@ jobs:
     name: Lint, Typecheck & Test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout Code
@@ -81,6 +86,10 @@ jobs:
         env:
           NODE_ENV: production
 ```
+
+---
+
+> **Least-Privilege Note**: The workflows above grant `contents: read` only. If a step needs to post PR comments, create issues, or publish packages, add the smallest explicit permission required (e.g., `issues: write`, `packages: write`) and document the justification in a comment just above the added permission line.
 
 ---
 
