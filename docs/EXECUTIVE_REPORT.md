@@ -3,7 +3,7 @@
 
 [![Standard: Enterprise Engineering Governance](https://img.shields.io/badge/Governance-Deterministic%20AI-purple.svg)](#2-tekninen-arkkitehtuuri--toteutus)
 [![Security: OWASP Top 10 Verified](https://img.shields.io/badge/Security-Shift--Left%20OWASP-emerald.svg)](#23-tietoturva-ja-laadunvarmistus-shift-left-security)
-[![Efficiency: Token Optimization](https://img.shields.io/badge/LLM%20Cost-70%25%20Token%20Reduction-brightgreen.svg)](#22-kontekstin-hallinta-ja-context-rot--ongelman-ratkaisu)
+[![Efficiency: Token Optimization](https://img.shields.io/badge/LLM%20Cost-70%25%20Token%20Reduction-brightgreen.svg)](#22-kontekstin-hallinta-ja-context-rot-ongelman-ratkaisu)
 [![Stack: Framework Agnostic](https://img.shields.io/badge/Stack-Framework%20Agnostic-orange.svg)](#26-teknologiapino-ja-framework-agnostisuus)
 
 ---
@@ -16,7 +16,7 @@
    - 1.4 [Strateginen Vertailumatriisi](#14-strateginen-vertailumatriisi)
 2. [Tekninen Arkkitehtuuri & Toteutus](#2-tekninen-arkkitehtuuri--toteutus)
    - 2.1 [Kognitiivinen Hallintajärjestelmä (`.agents/`-ekosysteemi)](#21-kognitiivinen-hallintajärjestelmä-agentsekosysteemi)
-   - 2.2 [Kontekstin Hallinta ja "Context Rot" -ongelman Ratkaisu](#22-kontekstin-hallinta-ja-context-rot--ongelman-ratkaisu)
+   - 2.2 [Kontekstin Hallinta ja "Context Rot" -ongelman Ratkaisu](#22-kontekstin-hallinta-ja-context-rot-ongelman-ratkaisu)
    - 2.3 [Tietoturva ja Laadunvarmistus (Shift-Left Security)](#23-tietoturva-ja-laadunvarmistus-shift-left-security)
    - 2.4 [Autonominen Laatusykli (The Closed Loop)](#24-autonominen-laatusykli-the-closed-loop)
    - 2.5 [18 Tuotantotason Kyvykkyyttä (Skills & Workflow Matrix)](#25-18-tuotantotason-kyvykkyyttä-skills--workflow-matrix)
@@ -130,7 +130,14 @@ Järjestelmä perustuu modulaariseen ja tarkasti rajattuun kognitiiviseen rakent
     ├── app-test-unit/      # Vitest / Jest -yksikkö- ja integraatiotestit
     ├── app-perf/           # Core Web Vitals, bundle-analyysi, välimuistitus
     ├── app-ci/             # GitHub Actions CI/CD ja Dependabot-putket
-    └── app-docs/           # Standard README, Runbook, API-dokumentaatio
+    ├── app-docs/           # Standard README, Runbook, API-dokumentaatio
+    ├── app-memory/         # Istunnon tilasiirto ja handoff (`/resume`, `/save`)
+    ├── app-debug/          # Juurisyyanalyysi ja virheenkorjaus (`KNOWN_BUGS.md`)
+    ├── app-review/         # Laatu-, esteettömyys- ja arkkitehtuurikatselmointi
+    ├── app-optimize/       # Refaktorointi ja modulaarisuuden optimointi
+    ├── app-deploy/         # Tuotantobuild, Docker ja hosting-julkaisut
+    ├── app-onboard/        # Olemassa olevan koodikannan auditointi & blueprint
+    └── app-email/          # Transaktiosähköpostit: React Email -pohjat, SPF/DKIM
 ```
 
 ---
@@ -190,17 +197,16 @@ Järjestelmä sisältää 18 automatisoitua insinöörikyvykkyyttä jaettuna eli
 
 | Kategoria | Komento | Kyvykkyys (Skill) | Toiminnallisuus ja Tuotokset |
 | :--- | :--- | :--- | :--- |
-| **Lifecycle** | `/resume` | `app-memory` | Palauttaa edellisen istunnon tilan token-tehokkaasti. |
+| **Lifecycle** | `/resume`, `/save` | `app-memory` | Palauttaa edellisen istunnon tilan (`/resume`) ja tallentaa sen (`/save`) token-tehokkaasti. |
 | **Lifecycle** | `/init` | `app-init` | 6 kysymyksen Grill-Me arkkitehtuurihaastattelu, PRD & stack-alustus. |
 | **Lifecycle** | `/onboard` | `app-onboard` | Auditoi olemassa olevan koodikannan ja muodostaa sille täyden `.agents/blueprint/`-rakenteen. |
 | **Lifecycle** | `/test` | `app-test` | Headless-selainagentti: renderöinti, konsolipoikkeukset, lomakkeet ja responsiivisuus. |
-| **Lifecycle** | `/test-unit`| `app-test-unit` | Automaattiset Vitest/Jest-yksikkö-, integraatio- ja Zod-skeematestit kattavuusvahdeilla. |
+| **Lifecycle** | `/test-unit` | `app-test-unit` | Automaattiset Vitest/Jest-yksikkö-, integraatio- ja Zod-skeematestit kattavuusvahdeilla. |
 | **Lifecycle** | `/ci` | `app-ci` | GitHub Actions CI/CD -putki, PR-tarkastusportit ja Dependabot-konfiguraatio. |
 | **Lifecycle** | `/docs` | `app-docs` | README, Changelog, REST API -dokumentaatio ja Operational Runbook. |
 | **Lifecycle** | `/debug` | `app-debug` | Juurisyyanalyysi (CORS, hydraatio, JWT), korjaukset ja lokitus `KNOWN_BUGS.md`-tiedostoon. |
 | **Lifecycle** | `/review` | `app-review` | Koodikatselmointi: WCAG 2.1 AA, Core Web Vitals ja arkkitehtuurin puhtaus. |
-| **Lifecycle** | `/optimize`| `app-optimize` | Refaktorointi: monoliittien purkaminen ja modulaarisuuden optimointi. |
-| **Lifecycle** | `/save` | `app-memory` | Päivittää tilannekuvan, kirjaa kehityslokin ja valmistelee seuraavan istunnon handoffin. |
+| **Lifecycle** | `/optimize` | `app-optimize` | Refaktorointi: monoliittien purkaminen ja modulaarisuuden optimointi. |
 | **Lifecycle** | `/build` | `app-deploy` | Tuotantobuildin varmistus, Docker-monivaihekontit ja hosting-julkaisut. |
 | **Domain** | `/ui` | `app-ui` | Responsiiviset komponentit tiukasti `STYLE_GUIDE.md`-tokeneilla (Dark & Light). |
 | **Domain** | `/api` | `app-api` | Zod-validoitu REST/RPC-päätepiste, roolipohjainen suojaus ja standardi envelope. |

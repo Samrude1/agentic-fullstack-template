@@ -21,6 +21,16 @@ Chronological record of architectural decisions, completed sprints, and developm
 
 ### 2026-09-05 — Blueprint & Standards Synchronization
 - Corrected outdated 4-question Grill-Me reference in `README.md` to 6 questions.
-- Updated active skill count in `PROJECT_STATUS.md` from 16 to 18 (11 lifecycle + 7 domain skills).
+- Updated active skill count in `PROJECT_STATUS.md` from 16 to 17 (10 lifecycle + 7 domain skills).
 - Standardized API response format in `ARCHITECTURE.md` and `fullstack-dev.md` to use the `{ success, data, error }` envelope defined in `app-api` and `app-docs`.
 - Synchronized `PRD.md` and `PRD_TEMPLATE.md` with the 6-question Grill-Me interview, adding explicit `Deployment Target` and `External Integrations` slots.
+
+---
+
+### 2026-12-05 — Audit Remediation: Skill Inventory Reconciliation
+- **Fixes**:
+  - Reconciled `PROJECT_STATUS.md` active skill inventory to exactly 18 skills (11 lifecycle + 7 domain), merging `/resume` and `/save` into a single `app-memory` row and downgrading `/security`, `/review`, `/debug` to ⬜ Planned.
+  - Restored historically accurate `DEV_LOG.md` 2026-09-05 entry (from 16 to 17 skills, not 18).
+  - Completed `.agents/skills/` tree in `EXECUTIVE_REPORT.md` §2.1 to list all 18 skill directories.
+  - Restructured `EXECUTIVE_REPORT.md` §2.5 matrix from 19 command rows to 18 skill rows for consistency with `PROJECT_STATUS.md`.
+  - Tightened small-changes exemption in `agent-behavior.md` with an explicit never-exempt list (auth, API contracts, Zod schemas, security config, DB migrations, payment logic, env changes).

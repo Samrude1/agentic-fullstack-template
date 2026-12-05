@@ -8,8 +8,24 @@ These rules promote efficient, decisive agent behavior and avoid over-engineerin
 
 - **Pienet muutokset heti maaliin:** Jos tehtävä koskee CSS-tyylejä, yksittäistä väriä, tekstimuutosta, markdown-tiedostoa tai pientä koodikorjausta, TEE SE HETI suoraan kohdetiedostoon yhdellä työkalukutsulla.
 - **Väliaikaisten testiscriptien kielto triviaaleissa muutoksissa:** ÄLÄ luo väliaikaisia `test-*.mjs`, `take-screenshot.js`, `check-*.js` tai scratch-skriptejä pelkästään pienten tai ilmeisten muutosten todisteluun.
-- **Testaus- ja CI/CD-määräykset `fullstack-dev.md`-stä:** Kun käyttäjä nimenomaisesti pyytää testaamaan (`/test`, `/test-unit`, "/test", "aja testit" tai "tarkista selaimessa"), tai kun `.agents/rules/fullstack-dev.md` §9 (Testing Standards) vaatii testejä kriittiselle liiketoimintalogiikalle, API-päätepisteille tai Zod-skeemoille, nouda niitä määräyksiä täysin määrin. Tämä tiedosto ei kumoa testaus- eikä CI-velvoitteita.
+- **Testaus- ja CI/CD-määräykset `fullstack-dev.md`-stä:** Kun käyttäjä nimenomaisesti pyytää testaamaan (`/test`, `/test-unit`, "aja testit" tai "tarkista selaimessa"), tai kun `.agents/rules/fullstack-dev.md` §9 (Testing Standards) vaatii testejä kriittiselle liiketoimintalogiikalle, API-päätepisteille tai Zod-skeemoille, nouda niitä määräyksiä täysin määrin. Tämä tiedosto ei kumoa testaus- eikä CI-velvoitteita.
 - **Päättäväinen työkalujen käyttö:** Älä käynnistä headless-selaimia, screenshoteja, `browser_subagent` -ajoja tai komentorivin testikomentoja taustalla, ellei käyttäjä nimenomaisesti pyydä tai `fullstack-dev.md` vaadi testausporttien ajoa.
+
+---
+
+## 1.5 NEVER Exempt from Testing (No-Exemption List)
+
+Regardless of perceived size or simplicity, the following change types are **never exempt** from testing, verification, or CI/CD gates:
+
+- Authentication or authorization logic (login, logout, role checks, token validation).
+- API contract changes (endpoint signatures, request/response envelopes, status codes).
+- Zod validation schemas or input-sanitation rules.
+- Security configuration (CORS headers, CSP policies, rate-limiting, secret handling).
+- Database migrations, schema changes, or seed scripts.
+- Payment, billing, or financial calculation logic.
+- Environment variable additions or changes to `.env` templates.
+
+These categories carry systemic risk that trivial appearance does not eliminate. Always route them through the full verification pipeline defined in `.agents/rules/fullstack-dev.md` §9.
 
 ---
 
