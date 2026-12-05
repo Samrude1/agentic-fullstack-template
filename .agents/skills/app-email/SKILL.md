@@ -49,9 +49,7 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
 EMAIL_FROM="App Name <noreply@yourdomain.com>"
 ```
 
-> **Verified-Domain Sender Required**: A verified-domain sender address must be configured in the `EMAIL_FROM` environment variable. The application will throw a clear error at runtime if this variable is missing.
-
----
+> **Verified-Domain Sender Required**: A verified-domain sender address must be configured in the `EMAIL_FROM` environment variable. The application will return a clear error envelope at runtime if this variable is missing.
 
 ---
 
@@ -78,12 +76,18 @@ export async function sendEmail({
   replyTo,
   from: fromOverride,
 }: SendEmailOptions) {
-  const from = fromOverride ?? process.env.EMAIL_FROM;
-  if (!from) {
-    throw new Error('EMAIL_FROM environment variable is required');
-  }
-
   try {
+    const from = fromOverride ?? process.env.EMAIL_FROM;
+    if (!from) {
+      return {
+        success: false,
+        error: {
+          code: 'EMAIL_FROM_MISSING',
+          message: 'EMAIL_FROM environment variable is required',
+        },
+      };
+    }
+
     const { data, error } = await resend.emails.send({
       from,
       to,
@@ -100,7 +104,13 @@ export async function sendEmail({
     return { success: true, data };
   } catch (err) {
     console.error('[Email Client Exception]:', err);
-    return { success: false, error: err };
+    return {
+      success: false,
+      error: {
+        code: 'EMAIL_CLIENT_EXCEPTION',
+        message: err instanceof Error ? err.message : String(err),
+      },
+    };
   }
 }
 ```

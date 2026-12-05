@@ -19,7 +19,7 @@ This skill guides the agent in running automated browser tests for a fullstack w
 2. **Pre-flight checks** before launching the browser subagent:
    - Verify the dev server is reachable at the expected URL (e.g., `http://localhost:3000`).
    - Verify the `browser_subagent` tool is available in the active environment.
-   - If the subagent is unavailable, fall back to manual verification or Playwright CLI (`npx playwright test`).
+   - If the subagent is unavailable, do **not** attempt Step 3. Instead, use the Playwright CLI fallback (`npx playwright test`) or perform manual verification.
 3. Launch `browser_subagent` to perform the automated test session.
 
 ---

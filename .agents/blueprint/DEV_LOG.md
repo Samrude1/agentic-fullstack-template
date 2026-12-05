@@ -15,7 +15,7 @@ Chronological record of architectural decisions, completed sprints, and developm
   - Expanded `app-init` Grill-Me interview to 6 strategic questions covering deployment and integrations.
   - Established Testing Standards (Section 9) and Git & Version Control (Section 10) in `fullstack-dev.md`.
   - Added studio documentation suite skill (`app-docs` / `/docs`, `/docs --all`) with Standard Readme, Keep a Changelog, Production Operations Runbook, REST API docs, and Architectural Decision Record (ADR) standards.
-  - Embedded structured `Error Handling & Fallbacks` protocols across all 18 skills.
+  - Embedded structured `Error Handling & Fallbacks` protocols across all skills in the active toolkit.
 
 ---
 

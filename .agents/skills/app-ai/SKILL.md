@@ -78,12 +78,11 @@ const result = await generateObject({
 1. **Model Selection Discipline**:
    - Use cost-efficient models (e.g. `gpt-4o-mini`, `gemini-1.5-flash`, `claude-3-5-haiku`) for routine tasks.
    - Reserve frontier models for complex multi-step reasoning.
-2. **Token Limits**: Always set `maxTokens` on generation calls.
+2. **Token Limits**: Always set `maxTokens` on generation calls. Set a hard upper bound (e.g. 4096) to prevent runaway generation costs.
 3. **Timeout Safeguards**: Always set explicit request timeouts (e.g. 15–30 seconds).
 4. **Rate Limiting**: Protect AI routes with rate limiting (e.g. Upstash Redis, in-memory bucket) to prevent cost denial-of-service.
 5. **Correction Loop Bounds**: When structured output fails schema validation, allow **at most 1 retry** for correction. Sanitize the error message sent back to the model — never leak raw Zod internals (e.g., `z.object({... })`). Include only human-readable field names and constraints.
-6. **Max Token Ceiling**: Set a hard upper bound on `maxTokens` per call (e.g. 4096) to prevent runaway generation costs.
-7. **API Key Security**: Ensure `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY` are only ever accessed in server environments (never exposed to browser bundles).
+6. **API Key Security**: Ensure `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY` are only ever accessed in server environments (never exposed to browser bundles).
 
 ---
 
@@ -108,6 +107,9 @@ If AI / LLM requests fail during generation or streaming:
 2. **Schema Parsing Rejections**: When structured output does not match Zod schema, allow **at most 1 retry** for correction. Sanitize the error before sending it back to the model — include only human-readable field names and constraints, never raw Zod internals. If the retry still fails, return safe defaults and log the failure internally.
 
    ```typescript
+   // Use `let` so the prompt can be reassigned on retry.
+   // In production, replace `userText` with your actual prompt variable.
+   let prompt = userText;
    let attempt = 0;
    const MAX_RETRIES = 1;
 
@@ -116,10 +118,18 @@ If AI / LLM requests fail during generation or streaming:
        const result = await generateObject({ model, schema, prompt });
        return result.object;
      } catch (error) {
+       // Only retry on schema/validation errors (Zod, AI SDK parse errors).
+       // Production code should use SDK-specific error constructors instead of name checks.
+       const isSchemaError = error?.name === 'ZodError' || error?.name === 'AI_ValidationError';
+       if (!isSchemaError) {
+         console.error('Non-schema AI error — not retrying:', error);
+         throw error;
+       }
        if (attempt >= MAX_RETRIES) {
          // Log internally; do not leak schema internals to the user or model
          console.error('Structured output failed after correction pass:', error);
-         return SAFE_DEFAULTS;
+         // The object below is an example fallback — define SAFE_DEFAULTS for your actual schema
+         return { sentiment: 'neutral', confidenceScore: 0, keyPoints: [], actionRequired: false };
        }
        // Sanitized retry prompt — generic description only
        prompt = `The previous response did not match the required format. Please produce a valid JSON object with the fields: sentiment (positive/neutral/negative), confidenceScore (0–1), keyPoints (array, max 5 strings), actionRequired (boolean).`;

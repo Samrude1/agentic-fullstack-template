@@ -40,6 +40,27 @@ All API responses must adhere to a predictable response envelope:
 
 ## Step-by-Step API Development Workflow
 
+### Step 0: Rate Limiting (Middleware / Edge)
+Before executing business logic, enforce rate limiting on all public and authenticated endpoints:
+1. **Choose a rate-limiting strategy** appropriate for your stack:
+   - **Upstash Redis** (`@upstash/ratelimit`) — works on Vercel Edge, serverless, and traditional Node.js.
+   - **`express-rate-limit`** — if using Express / Node.js.
+   - **`fastify-rate-limit`** — if using Fastify.
+   - **In-memory token bucket** — acceptable for single-instance deployments; reset on restart.
+2. **Return HTTP 429** when the limit is exceeded, using the standard error envelope:
+   ```json
+   {
+     "success": false,
+     "error": {
+       "code": "RATE_LIMIT_EXCEEDED",
+       "message": "Too many requests. Please try again later."
+     }
+   }
+   ```
+3. **Avoid forwarding raw rate-limit internals** (e.g., Redis key names, bucket internals) in the response; keep the message generic.
+
+---
+
 ### Step 1: Endpoint Specification
 1. Define HTTP method (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`).
 2. Define URL route (e.g. `/api/v1/users/[id]`).
@@ -76,35 +97,14 @@ If validation fails, return `HTTP 400 Bad Request` with structured error details
 
 ---
 
-### Step 4: Rate Limiting
-Before executing business logic, enforce rate limiting on all public and authenticated endpoints:
-1. **Choose a rate-limiting strategy** appropriate for your stack:
-   - **Upstash Redis** (`@upstash/ratelimit`) — works on Vercel Edge, serverless, and traditional Node.js.
-   - **`express-rate-limit`** — if using Express / Node.js.
-   - **`fastify-rate-limit`** — if using Fastify.
-   - **In-memory token bucket** — acceptable for single-instance deployments; reset on restart.
-2. **Return HTTP 429** when the limit is exceeded, using the standard error envelope:
-   ```json
-   {
-     "success": false,
-     "error": {
-       "code": "RATE_LIMIT_EXCEEDED",
-       "message": "Too many requests. Please try again later."
-     }
-   }
-   ```
-3. **Avoid forwarding raw rate-limit internals** (e.g., Redis key names, bucket internals) in the response; keep the message generic.
-
----
-
-### Step 5: Business Logic & Data Access
+### Step 4: Business Logic & Data Access
 1. Isolate reusable domain logic in service files (`src/services/`) if complex.
 2. Use parameterized database queries or ORM calls (zero raw SQL interpolation).
 3. Wrap operations in database transactions if multi-table mutations are performed.
 
 ---
 
-### Step 6: Global Error Handling & HTTP Statuses
+### Step 5: Global Error Handling & HTTP Statuses
 1. Catch errors in a structured `try / catch` block.
 2. Map errors to appropriate HTTP codes:
    - `400`: Invalid inputs / validation failure.
@@ -117,13 +117,13 @@ Before executing business logic, enforce rate limiting on all public and authent
 
 ---
 
-### Step 7: Documentation & Blueprint Sync
+### Step 6: Documentation & Blueprint Sync
 1. Update `.agents/blueprint/ARCHITECTURE.md` with the new endpoint contract.
 2. Update `.agents/blueprint/PROJECT_STATUS.md` feature matrix.
 
 ---
 
-### Step 8: Completion Report
+### Step 7: Completion Report
 ```markdown
 ## ⚡ API Endpoint Created / Updated
 
