@@ -2,11 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Architecture: Deterministic Governance](https://img.shields.io/badge/Architecture-Deterministic%20Governance-indigo.svg)](#-architectural-pillars)
-[![Stack: Framework Agnostic](https://img.shields.io/badge/Stack-Framework%20Agnostic-orange.svg)](#-framework-agnostic-scaffolding)
+[![Stack: TS / JS Framework Agnostic](https://img.shields.io/badge/Stack-TS%2FJS%20Framework%20Agnostic-orange.svg)](#-ts--js-framework-agnostic-scaffolding)
 [![Security: OWASP Top 10 Ready](https://img.shields.io/badge/Security-OWASP%20Top%2010%20Ready-emerald.svg)](#-enterprise-grade-quality-gates)
 [![Performance: Core Web Vitals](https://img.shields.io/badge/Performance-INP%20%26%20LCP%20Optimized-brightgreen.svg)](#-enterprise-grade-quality-gates)
 
-A production-grade, framework-agnostic **Cognitive Development Environment and Governance Template** engineered for developers building mission-critical fullstack web applications with autonomous AI coding agents (Antigravity IDE, Cursor, Claude Code, Copilot).
+A production-grade, **TypeScript / JavaScript framework-agnostic Cognitive Development Environment and Governance Template** engineered for developers building fullstack web applications with autonomous AI coding agents (Antigravity, Cursor, Claude Code, Copilot).
 
 ---
 
@@ -18,14 +18,14 @@ Most AI-generated codebases fail in production not because the model writes bad 
 
 **Agentic Fullstack Template** bridges the gap between stochastic AI generation ("vibe coding") and disciplined, studio-grade software engineering. It provides a turn-key cognitive operating system that forces AI agents to adhere to strict single-source-of-truth blueprints, automated testing gates, and OWASP security standards from day zero.
 
-### 💼 Quantifiable ROI for AI Professionals & Engineering Leads
+### 💼 Engineering Value & Mechanisms
 
-| Problem in Modern AI Development | How This System Solves It | Quantifiable Impact |
+| Problem in Modern AI Development | How This System Solves It | Concrete Mechanism |
 | :--- | :--- | :--- |
-| **Context Window Degradation ("Context Rot")** | **Targeted State Handoff (`app-memory`)**: Reads only 2–4 essential blueprint files per session via `SESSION_STATE.md`. | **Up to 70% reduction in token consumption**; eliminates hallucinatory context drift. |
-| **Architectural & Design Drift** | **Single Source of Truth (`.agents/blueprint/`)**: CSS `:root` design tokens, component rules, and unified Zod envelopes. | **Zero ad-hoc styling or rogue API contracts** across long-running development sprints. |
-| **Security & Compliance Blindspots** | **Shift-Left Security Scanner (`app-security`)**: Built-in OWASP Top 10 scanning, secret leak detection, and parameterized queries. | **Prevents critical CVEs** and unvalidated payloads before code touches version control. |
-| **Production Deployment Failure** | **Studio Operations Suite (`app-ci`, `app-docs`)**: Automated GitHub Actions CI, Vitest test suites, and operational runbook. | **Instant emergency rollback (< 30s)**, automated type/lint/test gates, and health monitoring. |
+| **Context Window Degradation ("Context Rot")** | **Targeted State Handoff (`app-memory`)**: Reads only 2–4 essential blueprint files per session via `SESSION_STATE.md`. | **Minimizes token waste** by loading targeted state instead of re-reading the entire repo. |
+| **Architectural & Design Drift** | **Single Source of Truth (`.agents/blueprint/`)**: CSS `:root` design tokens, component rules, and unified Zod envelopes. | **Enforces consistent styling and API contracts** across multi-session sprints. |
+| **Security & Compliance Blindspots** | **Shift-Left Security Scanner (`app-security`)**: Built-in OWASP Top 10 checks, secret leak detection, and parameterized queries. | **Catches common vulnerabilities** and unvalidated payloads before code is merged. |
+| **Unverified AI Changes** | **Bounded Challenger & CI Gates (`app-work`, `app-ci`)**: Clean-context Challenger review (max 2x) + GitHub Actions CI. | **Blocks broken builds, failing tests, and missing criteria** before opening a PR. |
 
 ---
 
@@ -64,13 +64,38 @@ graph TD
     F --> G["🚀 8. CI/CD & Deploy<br/>(/ci, /ci --with-deploy, /build)"]
 ```
 
+### ⚡ Fast Track vs. Full Loop
+
+You don't need all 21 skills for every edit — match the workflow to the task size:
+- **Small tweak or quick fix** (e.g., button color, typo, single-file bug): Ask the agent directly, or run `/debug` → `/test`.
+- **New feature or multi-file change**: Run the 3-stage ticket loop: `/research` → `/plan` → `/work`.
+- **New or existing project setup**: Run `/init` (greenfield) or `/onboard` (existing codebase).
+
+<details>
+<summary><strong>Example: What a <code>/work #12</code> run looks like</strong></summary>
+
+```text
+1. Branch:    feat/issue-12-password-reset
+2. Builder:   Implemented POST /api/auth/reset + Zod schema + ResetForm UI
+3. Verifier:  tsc --noEmit (pass), npm run lint (pass), npm test (14/14 pass)
+4. Challenger (Round 1):
+   FAIL — BLOCKER: Missing rate-limit / token expiry check on /api/auth/reset
+5. Builder + Verifier (Fix Round 1):
+   Added 15m token TTL + 429 guard; tests updated (16/16 pass)
+6. Challenger (Round 2):
+   PASS (0 blockers, 1 minor note)
+7. PR Ready:  gh pr create --title "feat: password reset flow" --body "Closes #12"
+```
+
+</details>
+
 ---
 
 ## ⚡ Complete Agent Skills & Slash Command Matrix
 
 The system arms your AI coding assistant with **21 production skills** divided into lifecycle automation and specialized engineering domains:
 
-### 🔄 Lifecycle & Governance Skills (14)
+### 🔄 Lifecycle & Governance Skills (14 skills, 15 commands)
 | Command | Skill | Domain / Scope | Technical Deliverables |
 | :--- | :--- | :--- | :--- |
 | `/resume` | `app-memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
@@ -102,9 +127,9 @@ The system arms your AI coding assistant with **21 production skills** divided i
 
 ---
 
-## 🛠️ Framework-Agnostic Scaffolding
+## 🛠️ TS / JS Framework-Agnostic Scaffolding
 
-This template is deliberately **framework-agnostic**. Rather than locking developers into a rigid starter kit, `/init` conducts an architectural interview and scaffolds the exact stack required:
+This template is built for **TypeScript / JavaScript** fullstack projects without locking you into a specific framework. `/init` conducts an architectural interview and scaffolds the stack you choose:
 
 - **Frontend**: Next.js (App Router), Vite + React, SvelteKit, Astro, or vanilla HTML/CSS/JS.
 - **Backend**: Next.js Server Actions / Route Handlers, Express, Fastify, Hono, or serverless functions.
@@ -170,6 +195,9 @@ git clone https://github.com/Samrude1/agentic-fullstack-template.git my-app
 cd my-app
 ```
 Open the directory in **Antigravity** (`agy`), **Cursor**, or your preferred AI coding environment, and run `/init` in chat.
+
+> **Using Cursor, Claude Code, or GitHub Copilot?**
+> `AGENTS.md` and `.agents/skills/` are read natively by Antigravity and Codex. For **Claude Code**, add `@AGENTS.md` to your `CLAUDE.md`; for **GitHub Copilot**, reference `AGENTS.md` in `.github/copilot-instructions.md` so the same rules and blueprint conventions apply.
 
 ---
 
