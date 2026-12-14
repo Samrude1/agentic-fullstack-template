@@ -1,0 +1,28 @@
+{
+  "name": "agentic-fullstack-template",
+  "version": "1.0.0",
+  "description": "CLI for initializing and updating the Agentic Fullstack Development System (.agents & AGENTS.md) in any project.",
+  "type": "module",
+  "bin": {
+    "afs": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    ".agents",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "skills",
+    "antigravity",
+    "fullstack",
+    "template",
+    "cli"
+  ],
+  "license": "MIT"
+}

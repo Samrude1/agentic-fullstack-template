@@ -129,21 +129,41 @@ Every project initialized from this template inherits industrial-strength softwa
 
 ## 🚀 Quick Start
 
-### 1. Clone the Template
+### Option A: Zero-Install via `npx` (New or Existing Projects) — Recommended
+Initialize any project directly from GitHub without cloning or copy/pasting `.agents`:
+```bash
+cd my-project
+npx github:Samrude1/agentic-fullstack-template init
+```
+Then open your AI coding environment (e.g., `agy`) and run `/init` for a new project or `/onboard` for an existing codebase.
+
+To sync an existing project with the latest skills and rules without touching `.agents/blueprint/`:
+```bash
+npx github:Samrude1/agentic-fullstack-template update
+```
+
+### Option B: Install `afs` Globally
+Install once to get the short `afs` command everywhere:
+```bash
+npm install -g github:Samrude1/agentic-fullstack-template
+```
+*(Or clone this repo and run `npm link` if you are developing/customizing the template locally.)*
+
+Then in any project directory:
+```bash
+cd my-project
+afs init      # Copies .agents/ and AGENTS.md (skips existing files unless --force)
+afs update    # Updates skills, rules, and AGENTS.md; leaves blueprint untouched
+afs status    # Checks installed skills and blueprint status
+agy           # Launch Antigravity CLI, then run /init (new) or /onboard (existing)
+```
+
+### Option C: Clone Directly
 ```bash
 git clone https://github.com/Samrude1/agentic-fullstack-template.git my-app
 cd my-app
 ```
-
-### 2. Launch in your AI-Native IDE
-Open the directory in **Antigravity IDE**, **Cursor**, or your preferred AI coding environment.
-
-### 3. Initialize your Architecture
-In your agent chat interface, simply invoke:
-```text
-/init
-```
-The agent will execute the 6-question *Grill-Me* design interview, establish your custom `.agents/blueprint/` specifications, scaffold your chosen stack, and launch your first verified feature sprint.
+Open the directory in **Antigravity** (`agy`), **Cursor**, or your preferred AI coding environment, and run `/init` in chat.
 
 ---
 
