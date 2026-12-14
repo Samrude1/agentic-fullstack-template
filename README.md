@@ -35,7 +35,7 @@ Most AI-generated codebases fail in production not because the model writes bad 
 .agents/
 ├── blueprint/          # 📌 Single Source of Truth (PRD, Architecture, Style, Status, Security)
 ├── rules/              # 🛡️ Non-Negotiable Fullstack Development Standards
-└── skills/             # ⚡ 18 Autonomous Agent Capabilities (Execution Workflows)
+└── skills/             # ⚡ 21 Autonomous Agent Capabilities (Execution Workflows)
 ```
 
 1. **Persistent Single Source of Truth (`.agents/blueprint/`)**:
@@ -43,7 +43,7 @@ Most AI-generated codebases fail in production not because the model writes bad 
 2. **Deterministic Governance (`.agents/rules/fullstack-dev.md`)**:
    Hard constraints that the agent cannot violate: mandatory Zod input validation, standardized `{ success, data, error }` response envelopes, parameterized queries, and mobile-first WCAG 2.1 AA accessibility.
 3. **Autonomous Execution Skills (`.agents/skills/`)**:
-   18 structured capabilities equipped with validation checklists, error recovery, and tool invocations.
+   21 structured capabilities equipped with validation checklists, error recovery, and tool invocations.
 
 ---
 
@@ -53,13 +53,15 @@ A disciplined development cycle that maintains high engineering velocity while g
 
 ```mermaid
 graph TD
-    A["🌅 1. /resume<br/>(Restore minimal context: 2–4 files)"] --> B["🔨 2. Feature Sprint<br/>(/ui, /api, /db, /ai, /email)"]
-    B --> C["🧪 3. Verification<br/>(/test browser & /test-unit API)"]
-    C -- Defect Detected --> D["🐛 4. Diagnostics & Fix<br/>(/debug & log to KNOWN_BUGS)"]
+    A["🌅 1. /resume<br/>(Restore minimal context: 2–4 files)"] --> R["🔍 2. /research<br/>(Investigate patterns, risks & scope)"]
+    R --> P["📋 3. /plan<br/>(Create GitHub Issue or local ticket)"]
+    P --> B["🔨 4. /work<br/>(Builder ↔ Challenger loop, max 2x)"]
+    B --> C["🧪 5. Verification<br/>(/test browser & /test-unit API)"]
+    C -- Defect Detected --> D["🐛 Diagnostics & Fix<br/>(/debug & log to KNOWN_BUGS)"]
     D --> B
-    C -- Clean Pass --> E["🔍 5. Quality & Security Gate<br/>(/review, /optimize, /security, /perf)"]
-    E --> F["🌆 6. State Checkpoint<br/>(/save session state & dev diary)"]
-    F --> G["🚀 7. Production Packaging<br/>(/build & /ci pipeline)"]
+    C -- Clean Pass --> E["🔍 6. Quality & Security Gate<br/>(/review, /optimize, /security, /perf)"]
+    E --> F["🌆 7. State Checkpoint<br/>(/save session state & dev diary)"]
+    F --> G["🚀 8. CI/CD & Deploy<br/>(/ci, /ci --with-deploy, /build)"]
 ```
 
 ---
@@ -79,7 +81,7 @@ The system arms your AI coding assistant with **21 production skills** divided i
 | `/work` | `app-work` | **Multi-Agent Execution** | Runs Builder -> Verifier -> Challenger loop (max 2 fix rounds) on a ticket and prepares a PR. |
 | `/test` | `app-test` | **Automated Browser E2E** | Runs headless browser subagent: validates rendering, console exceptions, responsive layout, and forms. |
 | `/test-unit` | `app-test-unit` | **Automated Unit & API Testing** | Configures and runs Vitest/Jest test suites, Zod schema validation, API contracts, and coverage gates. |
-| `/ci` | `app-ci` | **Pipeline Engineering** | Generates GitHub Actions workflow (`ci.yml`), automated typecheck/lint/test gates, and Dependabot. |
+| `/ci` | `app-ci` | **Pipeline Engineering** | Generates GitHub Actions (`ci.yml`), optional `main` deploy job (`/ci --with-deploy`), PR template, and Dependabot. |
 | `/docs` | `app-docs` | **Documentation Suite** | Generates Standard Readme, Keep a Changelog, REST API reference, and Production Operations Runbook. |
 | `/debug` | `app-debug` | **Systematic Diagnostics** | Root-cause analysis for hydration mismatches, auth errors, CORS, and logs to `KNOWN_BUGS.md`. |
 | `/review` | `app-review` | **Quality Assurance** | Audits code against WCAG 2.1 AA, Core Web Vitals, modularity, and style drift. |
@@ -155,10 +157,11 @@ npm install -g github:Samrude1/agentic-fullstack-template
 Then in any project directory:
 ```bash
 cd my-project
-afs init      # Copies .agents/ and AGENTS.md (skips existing files unless --force)
-afs update    # Updates skills, rules, and AGENTS.md; leaves blueprint untouched
-afs status    # Checks installed skills and blueprint status
-agy           # Launch Antigravity CLI, then run /init (new) or /onboard (existing)
+afs init                # Copies .agents/ and AGENTS.md (skips existing files unless --force)
+afs init --with-github  # Also copies .github/pull_request_template.md
+afs update              # Updates skills, rules, and AGENTS.md; leaves blueprint untouched
+afs status              # Checks installed skills and blueprint status
+agy                     # Launch Antigravity CLI -> /init or /onboard, then /research -> /plan -> /work
 ```
 
 ### Option C: Clone Directly
