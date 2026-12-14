@@ -9,6 +9,7 @@
   "files": [
     "bin",
     ".agents",
+    ".github",
     "AGENTS.md",
     "README.md"
   ],

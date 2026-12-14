@@ -120,23 +120,37 @@ Recommend or enforce standard branching practices:
 
 ---
 
-### Step 4: Preview & Staging Deployments
-Configure automated deployment integrations:
-1. **Vercel / Netlify**: Connect GitHub repository so preview environments are generated automatically for every Pull Request.
-2. **Docker Hub / GitHub Container Registry (GHCR)**: Add automated container build workflow if containerized deployment is requested:
-   ```yaml
-   name: Docker Build
-   on:
-     push:
-       branches: [ main ]
-   jobs:
-     docker:
-       runs-on: ubuntu-latest
-       steps:
-         - uses: actions/checkout@v4
-         - name: Build Docker Image
-           run: docker build -t app:latest .
-   ```
+### Step 4: Optional Production Deploy Job & PR Template
+If the user requests deployment in the pipeline (e.g. `/ci --with-deploy`), pair CI with `app-deploy` by adding a conditional `deploy` job to `.github/workflows/ci.yml` that runs **only** on `push` to `main` after `validate` succeeds:
+
+```yaml
+  deploy:
+    name: Production Deploy
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Add platform-specific deploy step (see app-deploy):
+      # - Vercel:  npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+      # - Netlify: npx netlify deploy --prod (with NETLIFY_AUTH_TOKEN & NETLIFY_SITE_ID)
+      # - Docker/GHCR: docker/build-push-action to ghcr.io
+      # - GitHub Pages: actions/deploy-pages@v4
+```
+
+Also create `.github/pull_request_template.md` to link PRs cleanly to tickets (`/ticket` / `/plan` / `/work`):
+
+```markdown
+## Summary
+<!-- Briefly describe what this PR changes -->
+
+Closes #
+
+## Checklist
+- [ ] Typecheck, lint, and tests pass locally
+- [ ] Challenger review / self-review completed
+```
 
 ---
 

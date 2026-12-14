@@ -34,6 +34,9 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 | `/resume`, `/start-session` | `app-memory` | Session start: read state and deliver a concise 3-sentence kick-off debrief |
 | `/init` | `app-init` | Initialize new app: *Grill-Me* interview, PRD & blueprint creation, project scaffold |
 | `/onboard`, `/audit` | `app-onboard` | Audit and reverse-engineer existing codebase, build blueprint |
+| `/research` | `app-research` | Investigate feature feasibility, codebase patterns, risks, and edge cases before coding |
+| `/plan` | `app-plan` | Create a structured GitHub Issue (or local ticket) with acceptance criteria |
+| `/work`, `/sprint` | `app-work` | Execute a ticket with Builder -> Verifier -> Challenger loop (max 2 fix rounds) + PR |
 | `/review` | `app-review` | Code quality assurance: performance, a11y, SEO, architecture audit |
 | `/optimize`, `/refactor` | `app-optimize` | Codebase refactoring: untangles spaghetti logic, decomposes monoliths, optimizes architecture |
 | `/test` | `app-test` | Automated browser testing: page load, navigation, forms, console errors, responsive |
@@ -61,11 +64,13 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 
 ```mermaid
 graph TD
-    A["🌅 Start Session: /resume"] --> B["🔨 Feature Development (/ui, /api, /db, /ai)"]
-    B --> C["🧪 Verification: /test"]
+    A["🌅 Start Session: /resume"] --> R["🔍 Research: /research"]
+    R --> P["📋 Plan Ticket: /plan"]
+    P --> B["🔨 Build & Challenge: /work (Builder ↔ Challenger)"]
+    B --> C["🧪 Verification: /test & /test-unit"]
     C -- Bugs detected --> D["🐛 Diagnostics & Fix: /debug"]
     D --> B
-    C -- Clean pass --> E["🔍 Quality, Optimization & Security: /review, /optimize & /security"]
+    C -- Clean pass --> E["🔍 Quality & Security: /review, /optimize, /security"]
     E --> F["🌆 End Session: /save"]
-    F --> G["🚀 Production Deployment: /build"]
+    F --> G["🚀 CI/CD & Deploy: /ci, /build"]
 ```

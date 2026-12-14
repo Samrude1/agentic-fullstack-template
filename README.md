@@ -66,14 +66,17 @@ graph TD
 
 ## ⚡ Complete Agent Skills & Slash Command Matrix
 
-The system arms your AI coding assistant with **18 production skills** divided into lifecycle automation and specialized engineering domains:
+The system arms your AI coding assistant with **21 production skills** divided into lifecycle automation and specialized engineering domains:
 
-### 🔄 Lifecycle & Governance Skills (11)
+### 🔄 Lifecycle & Governance Skills (14)
 | Command | Skill | Domain / Scope | Technical Deliverables |
 | :--- | :--- | :--- | :--- |
 | `/resume` | `app-memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
 | `/init` | `app-init` | **Project Initialization** | Executes interactive 6-question *Grill-Me* interview, writes blueprint, scaffolds stack. |
 | `/onboard` | `app-onboard` | **Codebase Discovery** | Audits legacy or existing repositories; reverse-engineers full `.agents/blueprint/` specifications. |
+| `/research` | `app-research` | **Feature Research** | Investigates codebase patterns, affected modules, risks, and edge cases before creating a ticket. |
+| `/plan` | `app-plan` | **Ticket Creation** | Turns research into a scoped GitHub Issue (or local ticket) with clear acceptance criteria. |
+| `/work` | `app-work` | **Multi-Agent Execution** | Runs Builder -> Verifier -> Challenger loop (max 2 fix rounds) on a ticket and prepares a PR. |
 | `/test` | `app-test` | **Automated Browser E2E** | Runs headless browser subagent: validates rendering, console exceptions, responsive layout, and forms. |
 | `/test-unit` | `app-test-unit` | **Automated Unit & API Testing** | Configures and runs Vitest/Jest test suites, Zod schema validation, API contracts, and coverage gates. |
 | `/ci` | `app-ci` | **Pipeline Engineering** | Generates GitHub Actions workflow (`ci.yml`), automated typecheck/lint/test gates, and Dependabot. |

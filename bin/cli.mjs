@@ -42,6 +42,7 @@ ${c.bold}Options:${c.reset}
   --force                Overwrite existing files (including blueprint on init)
   --no-blueprint         Skip copying .agents/blueprint/ during init
   --with-blueprint       Add missing blueprint template files during update
+  --with-github          Copy .github/ templates (PR template) if missing
 
 ${c.bold}Typical workflow:${c.reset}
   cd my-project
@@ -169,7 +170,15 @@ function runInit(targetDir) {
     { overwrite: force }
   );
 
-  const total = mergeStats(skillsStats, rulesStats, blueprintStats, agentsMdStats);
+  const githubStats = flags.has('--with-github')
+    ? copyDir(
+        path.join(TEMPLATE_ROOT, '.github'),
+        path.join(targetDir, '.github'),
+        { overwrite: force }
+      )
+    : { created: 0, updated: 0, skipped: 0 };
+
+  const total = mergeStats(skillsStats, rulesStats, blueprintStats, agentsMdStats, githubStats);
 
   console.log(`\n${c.green}${c.bold}✓ Project initialized with Agentic Fullstack Skills${c.reset}`);
   console.log(`${c.dim}  Target:   ${targetDir}${c.reset}`);
@@ -217,7 +226,15 @@ function runUpdate(targetDir) {
       )
     : { created: 0, updated: 0, skipped: 0 };
 
-  const total = mergeStats(skillsStats, rulesStats, blueprintStats, agentsMdStats);
+  const githubStats = flags.has('--with-github')
+    ? copyDir(
+        path.join(TEMPLATE_ROOT, '.github'),
+        path.join(targetDir, '.github'),
+        { overwrite: false }
+      )
+    : { created: 0, updated: 0, skipped: 0 };
+
+  const total = mergeStats(skillsStats, rulesStats, blueprintStats, agentsMdStats, githubStats);
 
   console.log(`\n${c.green}${c.bold}✓ Updated skills, rules, and AGENTS.md${c.reset}`);
   console.log(`  Created:   ${c.green}${total.created}${c.reset} file(s)`);
