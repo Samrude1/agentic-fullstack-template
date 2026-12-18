@@ -197,6 +197,25 @@ function runInit(targetDir) {
   console.log(`     Existing project: type ${c.cyan}/onboard${c.reset}\n`);
 }
 
+function cleanupLegacySkills(targetDir) {
+  const targetSkillsDir = path.join(targetDir, '.agents', 'skills');
+  if (!fs.existsSync(targetSkillsDir)) return 0;
+
+  const templateSkills = new Set(listSkillNames(TEMPLATE_ROOT));
+  let removed = 0;
+
+  for (const entry of fs.readdirSync(targetSkillsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !entry.name.startsWith('app-')) continue;
+    const unprefixed = entry.name.slice(4);
+    if (templateSkills.has(unprefixed)) {
+      fs.rmSync(path.join(targetSkillsDir, entry.name), { recursive: true, force: true });
+      removed += 1;
+    }
+  }
+
+  return removed;
+}
+
 function runUpdate(targetDir) {
   const withBlueprint = flags.has('--with-blueprint');
 
@@ -205,6 +224,8 @@ function runUpdate(targetDir) {
     path.join(targetDir, '.agents', 'skills'),
     { overwrite: true }
   );
+
+  const removedLegacy = cleanupLegacySkills(targetDir);
 
   const rulesStats = copyDir(
     path.join(TEMPLATE_ROOT, '.agents', 'rules'),
@@ -239,6 +260,9 @@ function runUpdate(targetDir) {
   console.log(`\n${c.green}${c.bold}✓ Updated skills, rules, and AGENTS.md${c.reset}`);
   console.log(`  Created:   ${c.green}${total.created}${c.reset} file(s)`);
   console.log(`  Updated:   ${c.cyan}${total.updated}${c.reset} file(s)`);
+  if (removedLegacy > 0) {
+    console.log(`  Migrated:  ${c.yellow}${removedLegacy}${c.reset} legacy app-* skill folder(s) removed`);
+  }
   if (withBlueprint) {
     console.log(`  Blueprint: added ${blueprintStats.created} missing file(s), kept existing untouched`);
   } else {

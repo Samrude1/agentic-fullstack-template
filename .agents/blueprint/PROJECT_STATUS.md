@@ -21,24 +21,24 @@ This document tracks verified implementation progress, active feature matrix, te
 
 | Domain | Skill / Feature | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **Lifecycle** | `/resume`, `/save` (`app-memory`) | 🟩 Complete | Session start/end: read state, summarize changes & prepare handoff context |
-| **Lifecycle** | `/init` (`app-init`) | 🟩 Complete | 6-question Grill-Me interview & multi-stack scaffolding |
-| **Lifecycle** | `/onboard` (`app-onboard`) | 🟩 Complete | Audits existing codebases & creates blueprint |
-| **Lifecycle** | `/test` (`app-test`) | 🟩 Complete | Automated browser subagent verification |
-| **Lifecycle** | `/test-unit` (`app-test-unit`) | 🟩 Complete | Vitest/Jest unit, integration & API test coverage |
-| **Lifecycle** | `/ci` (`app-ci`) | 🟩 Complete | GitHub Actions pipeline, PR gates & Dependabot |
-| **Lifecycle** | `/docs` (`app-docs`) | 🟩 Complete | Full studio doc suite (`--all`) or targeted: README, CHANGELOG, RUNBOOK, API, ADR |
-| **Lifecycle** | `/debug` (`app-debug`) | ⬜ Planned | Root cause analysis & `KNOWN_BUGS.md`. Populates after first `/debug` run |
-| **Lifecycle** | `/review` (`app-review`) | ⬜ Planned | Quality, accessibility, SEO, architecture audit. Populates after first `/review` run |
-| **Lifecycle** | `/optimize` (`app-optimize`) | 🟩 Complete | Refactoring: monolith decomposition & modularity optimization |
-| **Lifecycle** | `/build` (`app-deploy`) | 🟩 Complete | Multi-target deploy + Sentry & health check setup |
-| **Domain** | `/ui` (`app-ui`) | 🟩 Complete | Dual theme (dark/light), WCAG 2.1 AA, responsive |
-| **Domain** | `/api` (`app-api`) | 🟩 Complete | Standard envelope, Zod validation, auth guards |
-| **Domain** | `/db` (`app-db`) | 🟩 Complete | Relational schemas, migrations, indexing, seeds |
-| **Domain** | `/ai` (`app-ai`) | 🟩 Complete | Vercel AI SDK, streaming, structured outputs |
-| **Domain** | `/email` (`app-email`) | 🟩 Complete | Transactional email, React Email, Resend/SendGrid |
-| **Domain** | `/perf` (`app-perf`) | 🟩 Complete | Core Web Vitals, bundle analyzer, dynamic imports |
-| **Domain** | `/security` (`app-security`) | ⬜ Planned | OWASP Top 10, CVE scan, secret leak scanning. Populates after first `/security` run |
+| **Lifecycle** | `/resume`, `/save` (`memory`) | 🟩 Complete | Session start/end: read state, summarize changes & prepare handoff context |
+| **Lifecycle** | `/init` (`init`) | 🟩 Complete | 6-question Grill-Me interview & multi-stack scaffolding |
+| **Lifecycle** | `/onboard` (`onboard`) | 🟩 Complete | Audits existing codebases & creates blueprint |
+| **Lifecycle** | `/test` (`test`) | 🟩 Complete | Automated browser subagent verification |
+| **Lifecycle** | `/test-unit` (`test-unit`) | 🟩 Complete | Vitest/Jest unit, integration & API test coverage |
+| **Lifecycle** | `/ci` (`ci`) | 🟩 Complete | GitHub Actions pipeline, PR gates & Dependabot |
+| **Lifecycle** | `/docs` (`docs`) | 🟩 Complete | Full studio doc suite (`--all`) or targeted: README, CHANGELOG, RUNBOOK, API, ADR |
+| **Lifecycle** | `/debug` (`debug`) | ⬜ Planned | Root cause analysis & `KNOWN_BUGS.md`. Populates after first `/debug` run |
+| **Lifecycle** | `/review` (`review`) | ⬜ Planned | Quality, accessibility, SEO, architecture audit. Populates after first `/review` run |
+| **Lifecycle** | `/optimize` (`optimize`) | 🟩 Complete | Refactoring: monolith decomposition & modularity optimization |
+| **Lifecycle** | `/build` (`deploy`) | 🟩 Complete | Multi-target deploy + Sentry & health check setup |
+| **Domain** | `/ui` (`ui`) | 🟩 Complete | Dual theme (dark/light), WCAG 2.1 AA, responsive |
+| **Domain** | `/api` (`api`) | 🟩 Complete | Standard envelope, Zod validation, auth guards |
+| **Domain** | `/db` (`db`) | 🟩 Complete | Relational schemas, migrations, indexing, seeds |
+| **Domain** | `/ai` (`ai`) | 🟩 Complete | Vercel AI SDK, streaming, structured outputs |
+| **Domain** | `/email` (`email`) | 🟩 Complete | Transactional email, React Email, Resend/SendGrid |
+| **Domain** | `/perf` (`perf`) | 🟩 Complete | Core Web Vitals, bundle analyzer, dynamic imports |
+| **Domain** | `/security` (`security`) | ⬜ Planned | OWASP Top 10, CVE scan, secret leak scanning. Populates after first `/security` run |
 
 *Status Legend: 🟩 Complete | 🟨 In Progress | 🟥 Defect / Needs Fix | ⬜ Planned*
 

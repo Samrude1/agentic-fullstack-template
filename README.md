@@ -22,10 +22,10 @@ Most AI-generated codebases fail in production not because the model writes bad 
 
 | Problem in Modern AI Development | How This System Solves It | Concrete Mechanism |
 | :--- | :--- | :--- |
-| **Context Window Degradation ("Context Rot")** | **Targeted State Handoff (`app-memory`)**: Reads only 2–4 essential blueprint files per session via `SESSION_STATE.md`. | **Minimizes token waste** by loading targeted state instead of re-reading the entire repo. |
+| **Context Window Degradation ("Context Rot")** | **Targeted State Handoff (`memory`)**: Reads only 2–4 essential blueprint files per session via `SESSION_STATE.md`. | **Minimizes token waste** by loading targeted state instead of re-reading the entire repo. |
 | **Architectural & Design Drift** | **Single Source of Truth (`.agents/blueprint/`)**: CSS `:root` design tokens, component rules, and unified Zod envelopes. | **Enforces consistent styling and API contracts** across multi-session sprints. |
-| **Security & Compliance Blindspots** | **Shift-Left Security Scanner (`app-security`)**: Built-in OWASP Top 10 checks, secret leak detection, and parameterized queries. | **Catches common vulnerabilities** and unvalidated payloads before code is merged. |
-| **Unverified AI Changes** | **Bounded Challenger & CI Gates (`app-work`, `app-ci`)**: Clean-context Challenger review (max 2x) + GitHub Actions CI. | **Blocks broken builds, failing tests, and missing criteria** before opening a PR. |
+| **Security & Compliance Blindspots** | **Shift-Left Security Scanner (`security`)**: Built-in OWASP Top 10 checks, secret leak detection, and parameterized queries. | **Catches common vulnerabilities** and unvalidated payloads before code is merged. |
+| **Unverified AI Changes** | **Bounded Challenger & CI Gates (`work`, `ci`)**: Clean-context Challenger review (max 2x) + GitHub Actions CI. | **Blocks broken builds, failing tests, and missing criteria** before opening a PR. |
 
 ---
 
@@ -98,32 +98,32 @@ The system arms your AI coding assistant with **21 production skills** divided i
 ### 🔄 Lifecycle & Governance Skills (14 skills, 15 commands)
 | Command | Skill | Domain / Scope | Technical Deliverables |
 | :--- | :--- | :--- | :--- |
-| `/resume` | `app-memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
-| `/init` | `app-init` | **Project Initialization** | Executes interactive 6-question *Grill-Me* interview, writes blueprint, scaffolds stack. |
-| `/onboard` | `app-onboard` | **Codebase Discovery** | Audits legacy or existing repositories; reverse-engineers full `.agents/blueprint/` specifications. |
-| `/research` | `app-research` | **Feature Research** | Investigates codebase patterns, affected modules, risks, and edge cases before creating a ticket. |
-| `/plan` | `app-plan` | **Ticket Creation** | Turns research into a scoped GitHub Issue (or local ticket) with clear acceptance criteria. |
-| `/work` | `app-work` | **Multi-Agent Execution** | Runs Builder -> Verifier -> Challenger loop (max 2 fix rounds) on a ticket and prepares a PR. |
-| `/test` | `app-test` | **Automated Browser E2E** | Runs headless browser subagent: validates rendering, console exceptions, responsive layout, and forms. |
-| `/test-unit` | `app-test-unit` | **Automated Unit & API Testing** | Configures and runs Vitest/Jest test suites, Zod schema validation, API contracts, and coverage gates. |
-| `/ci` | `app-ci` | **Pipeline Engineering** | Generates GitHub Actions (`ci.yml`), optional `main` deploy job (`/ci --with-deploy`), PR template, and Dependabot. |
-| `/docs` | `app-docs` | **Documentation Suite** | Generates Standard Readme, Keep a Changelog, REST API reference, and Production Operations Runbook. |
-| `/debug` | `app-debug` | **Systematic Diagnostics** | Root-cause analysis for hydration mismatches, auth errors, CORS, and logs to `KNOWN_BUGS.md`. |
-| `/review` | `app-review` | **Quality Assurance** | Audits code against WCAG 2.1 AA, Core Web Vitals, modularity, and style drift. |
-| `/optimize` | `app-optimize` | **Codebase Refactoring** | Untangles spaghetti code, breaks monolithic files into single-responsibility units, and optimizes architecture. |
-| `/save` | `app-memory` | **Session Handoff** | Analyzes session delta, updates `SESSION_STATE.md`, records dev log, and prepares fresh handoff. |
-| `/build` | `app-deploy` | **Production Packaging** | Validates production builds, generates containerization configs (Docker), and prepares deployment assets. |
+| `/resume` | `memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
+| `/init` | `init` | **Project Initialization** | Executes interactive 6-question *Grill-Me* interview, writes blueprint, scaffolds stack. |
+| `/onboard` | `onboard` | **Codebase Discovery** | Audits legacy or existing repositories; reverse-engineers full `.agents/blueprint/` specifications. |
+| `/research` | `research` | **Feature Research** | Investigates codebase patterns, affected modules, risks, and edge cases before creating a ticket. |
+| `/plan` | `plan` | **Ticket Creation** | Turns research into a scoped GitHub Issue (or local ticket) with clear acceptance criteria. |
+| `/work` | `work` | **Multi-Agent Execution** | Runs Builder -> Verifier -> Challenger loop (max 2 fix rounds) on a ticket and prepares a PR. |
+| `/test` | `test` | **Automated Browser E2E** | Runs headless browser subagent: validates rendering, console exceptions, responsive layout, and forms. |
+| `/test-unit` | `test-unit` | **Automated Unit & API Testing** | Configures and runs Vitest/Jest test suites, Zod schema validation, API contracts, and coverage gates. |
+| `/ci` | `ci` | **Pipeline Engineering** | Generates GitHub Actions (`ci.yml`), optional `main` deploy job (`/ci --with-deploy`), PR template, and Dependabot. |
+| `/docs` | `docs` | **Documentation Suite** | Generates Standard Readme, Keep a Changelog, REST API reference, and Production Operations Runbook. |
+| `/debug` | `debug` | **Systematic Diagnostics** | Root-cause analysis for hydration mismatches, auth errors, CORS, and logs to `KNOWN_BUGS.md`. |
+| `/review` | `review` | **Quality Assurance** | Audits code against WCAG 2.1 AA, Core Web Vitals, modularity, and style drift. |
+| `/optimize` | `optimize` | **Codebase Refactoring** | Untangles spaghetti code, breaks monolithic files into single-responsibility units, and optimizes architecture. |
+| `/save` | `memory` | **Session Handoff** | Analyzes session delta, updates `SESSION_STATE.md`, records dev log, and prepares fresh handoff. |
+| `/build` | `deploy` | **Production Packaging** | Validates production builds, generates containerization configs (Docker), and prepares deployment assets. |
 
 ### 🛠️ Specialized Engineering Domain Skills (7)
 | Command | Skill | Domain / Scope | Technical Deliverables |
 | :--- | :--- | :--- | :--- |
-| `/ui` | `app-ui` | **Design System & Components** | Builds accessible UI components strictly adhering to CSS tokens in `STYLE_GUIDE.md` (Light & Dark). |
-| `/api` | `app-api` | **Backend Routes & Middleware** | Constructs standardized endpoints with Zod payload validation, auth guards, and `{ success, data, error }`. |
-| `/db` | `app-db` | **Database & Migrations** | Relational data modeling, indexed foreign keys, ORM migrations (Prisma/Drizzle/SQL), and seed fixtures. |
-| `/ai` | `app-ai` | **Production LLM Integration** | Streaming chat, structured Zod object generation, prompt externalization, and token budget guards. |
-| `/email` | `app-email` | **Transactional Email** | React Email templates, multi-provider clients (Resend/SendGrid), and delivery compliance (SPF/DKIM). |
-| `/perf` | `app-perf` | **Performance Engineering** | Core Web Vitals profiling (INP < 200ms, LCP < 2.5s), bundle size analysis, dynamic imports, and HTTP caching. |
-| `/security` | `app-security` | **Security & Compliance** | OWASP Top 10 vulnerability scanner, hardcoded secret detection, SQL injection checks, and CORS policy audit. |
+| `/ui` | `ui` | **Design System & Components** | Builds accessible UI components strictly adhering to CSS tokens in `STYLE_GUIDE.md` (Light & Dark). |
+| `/api` | `api` | **Backend Routes & Middleware** | Constructs standardized endpoints with Zod payload validation, auth guards, and `{ success, data, error }`. |
+| `/db` | `db` | **Database & Migrations** | Relational data modeling, indexed foreign keys, ORM migrations (Prisma/Drizzle/SQL), and seed fixtures. |
+| `/ai` | `ai` | **Production LLM Integration** | Streaming chat, structured Zod object generation, prompt externalization, and token budget guards. |
+| `/email` | `email` | **Transactional Email** | React Email templates, multi-provider clients (Resend/SendGrid), and delivery compliance (SPF/DKIM). |
+| `/perf` | `perf` | **Performance Engineering** | Core Web Vitals profiling (INP < 200ms, LCP < 2.5s), bundle size analysis, dynamic imports, and HTTP caching. |
+| `/security` | `security` | **Security & Compliance** | OWASP Top 10 vulnerability scanner, hardcoded secret detection, SQL injection checks, and CORS policy audit. |
 
 ---
 

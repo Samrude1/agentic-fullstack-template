@@ -1,6 +1,6 @@
 # Known & Resolved Bugs (KNOWN_BUGS.md)
 
-This file logs detected, investigated, and resolved bugs as part of the `/debug` (`app-debug`) diagnostic workflow.
+This file logs detected, investigated, and resolved bugs as part of the `/debug` (`debug`) diagnostic workflow.
 
 ---
 

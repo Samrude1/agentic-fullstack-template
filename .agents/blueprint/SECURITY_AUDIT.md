@@ -1,6 +1,6 @@
 # Security Audit & Vulnerability Report (SECURITY_AUDIT.md)
 
-This document tracks security assessments, vulnerability scans, OWASP Top 10 compliance audits, and remediation steps. Update this file whenever running `/security` (`app-security`).
+This document tracks security assessments, vulnerability scans, OWASP Top 10 compliance audits, and remediation steps. Update this file whenever running `/security` (`security`).
 
 ---
 
