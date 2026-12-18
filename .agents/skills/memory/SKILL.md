@@ -2,8 +2,8 @@
 name: memory
 description: >-
   Manages persistent project memory and cross-session handoffs.
-  Use this skill whenever the user saves state before ending a session (/save, /checkpoint),
-  or starts a new session and requests a debrief (/resume, /start-session).
+  Use this skill whenever the user runs /memory or /start-session to load project memory,
+  or runs /save or /checkpoint to save state before ending a session.
 ---
 
 # App Long-Term Memory & Session Handoff Skill
@@ -40,11 +40,13 @@ Update feature matrix statuses and estimated completion percentage.
 Deliver a clean sign-off message:
 > ✅ **Session safely saved!**
 > - **Next in queue**: [Brief description of the next task]
-> - You can now safely close this chat to conserve tokens. When you open a fresh session, simply type `/resume` to pick up right here!
+> When you open a fresh session, simply type `/memory` (or `/start-session`) to pick up right here!
 
 ---
 
-## 2. RESUME Operation (`/resume` or `/start-session`)
+## 2. LOAD Operation (`/memory` or `/start-session`)
+
+*(Note: `/resume` is reserved by the `agy` CLI for listing past chat transcripts — always use `/memory` or `/start-session` to load project blueprint memory.)*
 
 Execute these steps when opening a fresh conversation:
 

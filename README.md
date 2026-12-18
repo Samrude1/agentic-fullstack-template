@@ -53,7 +53,7 @@ A disciplined development cycle that maintains high engineering velocity while g
 
 ```mermaid
 graph TD
-    A["🌅 1. /resume<br/>(Restore minimal context: 2–4 files)"] --> R["🔍 2. /research<br/>(Investigate patterns, risks & scope)"]
+    A["🌅 1. /memory<br/>(Restore minimal context: 2–4 files)"] --> R["🔍 2. /research<br/>(Investigate patterns, risks & scope)"]
     R --> P["📋 3. /plan<br/>(Create GitHub Issue or local ticket)"]
     P --> B["🔨 4. /work<br/>(Builder ↔ Challenger loop, max 2x)"]
     B --> C["🧪 5. Verification<br/>(/test browser & /test-unit API)"]
@@ -98,7 +98,7 @@ The system arms your AI coding assistant with **21 production skills** divided i
 ### 🔄 Lifecycle & Governance Skills (14 skills, 15 commands)
 | Command | Skill | Domain / Scope | Technical Deliverables |
 | :--- | :--- | :--- | :--- |
-| `/resume` | `memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
+| `/memory` | `memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
 | `/init` | `init` | **Project Initialization** | Executes interactive 6-question *Grill-Me* interview, writes blueprint, scaffolds stack. |
 | `/onboard` | `onboard` | **Codebase Discovery** | Audits legacy or existing repositories; reverse-engineers full `.agents/blueprint/` specifications. |
 | `/research` | `research` | **Feature Research** | Investigates codebase patterns, affected modules, risks, and edge cases before creating a ticket. |

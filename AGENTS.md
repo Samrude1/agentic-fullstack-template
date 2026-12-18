@@ -20,7 +20,7 @@ This repository is a professional **Fullstack Web Application** development temp
 3. **Context and Token Management**:
    - Keep sessions focused and compact.
    - When the developer ends the session, execute `/save` (`memory`).
-   - When starting a fresh session, execute `/resume` (`memory`) and read only the 2–4 key files specified in `SESSION_STATE.md`.
+   - When starting a fresh session, execute `/memory` (`memory`) and read only the 2–4 key files specified in `SESSION_STATE.md`.
 
 ---
 
@@ -31,7 +31,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 ### Lifecycle & Quality Commands
 | Command | Skill | Purpose |
 | :--- | :--- | :--- |
-| `/resume`, `/start-session` | `memory` | Session start: read state and deliver a concise 3-sentence kick-off debrief |
+| `/memory`, `/start-session` | `memory` | Session start: read `SESSION_STATE.md` and deliver a concise 3-sentence kick-off debrief |
 | `/init` | `init` | Initialize new app: *Grill-Me* interview, PRD & blueprint creation, project scaffold |
 | `/onboard`, `/audit` | `onboard` | Audit and reverse-engineer existing codebase, build blueprint |
 | `/research` | `research` | Investigate feature feasibility, codebase patterns, risks, and edge cases before coding |
@@ -64,7 +64,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 
 ```mermaid
 graph TD
-    A["🌅 Start Session: /resume"] --> R["🔍 Research: /research"]
+    A["🌅 Start Session: /memory"] --> R["🔍 Research: /research"]
     R --> P["📋 Plan Ticket: /plan"]
     P --> B["🔨 Build & Challenge: /work (Builder ↔ Challenger)"]
     B --> C["🧪 Verification: /test & /test-unit"]
