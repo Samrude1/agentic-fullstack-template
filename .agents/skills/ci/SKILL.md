@@ -139,7 +139,7 @@ If the user requests deployment in the pipeline (e.g. `/ci --with-deploy`), pair
       # - GitHub Pages: actions/deploy-pages@v4
 ```
 
-Also create `.github/pull_request_template.md` to link PRs cleanly to tickets (`/ticket` / `/plan` / `/work`):
+Also create `.github/pull_request_template.md` to link PRs cleanly to tickets (`/ticket` / `/work`):
 
 ```markdown
 ## Summary

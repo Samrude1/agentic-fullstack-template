@@ -35,7 +35,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 | `/init` | `init` | Initialize new app: *Grill-Me* interview, PRD & blueprint creation, project scaffold |
 | `/onboard`, `/audit` | `onboard` | Audit and reverse-engineer existing codebase, build blueprint |
 | `/research` | `research` | Investigate feature feasibility, codebase patterns, risks, and edge cases before coding |
-| `/plan` | `plan` | Create a structured GitHub Issue (or local ticket) with acceptance criteria |
+| `/ticket` | `ticket` | Create a structured GitHub Issue (or local ticket) with acceptance criteria |
 | `/work`, `/sprint` | `work` | Execute a ticket with Builder -> Verifier -> Challenger loop (max 2 fix rounds) + PR |
 | `/review` | `review` | Code quality assurance: performance, a11y, SEO, architecture audit |
 | `/optimize`, `/refactor` | `optimize` | Codebase refactoring: untangles spaghetti logic, decomposes monoliths, optimizes architecture |
@@ -65,7 +65,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 ```mermaid
 graph TD
     A["🌅 Start Session: /memory"] --> R["🔍 Research: /research"]
-    R --> P["📋 Plan Ticket: /plan"]
+    R --> P["📋 Create Ticket: /ticket"]
     P --> B["🔨 Build & Challenge: /work (Builder ↔ Challenger)"]
     B --> C["🧪 Verification: /test & /test-unit"]
     C -- Bugs detected --> D["🐛 Diagnostics & Fix: /debug"]

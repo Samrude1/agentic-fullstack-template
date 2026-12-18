@@ -24,7 +24,7 @@ graph LR
 ## Workflow
 
 ### Step 1: Load Ticket & Prepare Branch
-1. **If a GitHub issue number is given** (e.g. `/work #12`, `/work 12`) **or `/work` is run right after `/plan` created an issue in this conversation**:
+1. **If a GitHub issue number is given** (e.g. `/work #12`, `/work 12`) **or `/work` is run right after `/ticket` created an issue in this conversation**:
    - Fetch details: `gh issue view <num> --json number,title,body,labels`.
    - Ensure a clean working tree (warn user only if unrelated uncommitted changes exist).
    - Create/checkout a feature branch: `git checkout -b feat/issue-<num>-<short-slug>` (or `fix/issue-<num>-<short-slug>` for bugs).

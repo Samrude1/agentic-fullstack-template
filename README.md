@@ -54,7 +54,7 @@ A disciplined development cycle that maintains high engineering velocity while g
 ```mermaid
 graph TD
     A["🌅 1. /memory<br/>(Restore minimal context: 2–4 files)"] --> R["🔍 2. /research<br/>(Investigate patterns, risks & scope)"]
-    R --> P["📋 3. /plan<br/>(Create GitHub Issue or local ticket)"]
+    R --> P["📋 3. /ticket<br/>(Create GitHub Issue or local ticket)"]
     P --> B["🔨 4. /work<br/>(Builder ↔ Challenger loop, max 2x)"]
     B --> C["🧪 5. Verification<br/>(/test browser & /test-unit API)"]
     C -- Defect Detected --> D["🐛 Diagnostics & Fix<br/>(/debug & log to KNOWN_BUGS)"]
@@ -68,7 +68,7 @@ graph TD
 
 You don't need all 21 skills for every edit — match the workflow to the task size:
 - **Small tweak or quick fix** (e.g., button color, typo, single-file bug): Ask the agent directly, or run `/debug` → `/test`.
-- **New feature or multi-file change**: Run the 3-stage ticket loop: `/research` → `/plan` → `/work`.
+- **New feature or multi-file change**: Run the 3-stage ticket loop: `/research` → `/ticket` → `/work`.
 - **New or existing project setup**: Run `/init` (greenfield) or `/onboard` (existing codebase).
 
 <details>
@@ -102,7 +102,7 @@ The system arms your AI coding assistant with **21 production skills** divided i
 | `/init` | `init` | **Project Initialization** | Executes interactive 6-question *Grill-Me* interview, writes blueprint, scaffolds stack. |
 | `/onboard` | `onboard` | **Codebase Discovery** | Audits legacy or existing repositories; reverse-engineers full `.agents/blueprint/` specifications. |
 | `/research` | `research` | **Feature Research** | Investigates codebase patterns, affected modules, risks, and edge cases before creating a ticket. |
-| `/plan` | `plan` | **Ticket Creation** | Turns research into a scoped GitHub Issue (or local ticket) with clear acceptance criteria. |
+| `/ticket` | `ticket` | **Ticket Creation** | Turns research into a scoped GitHub Issue (or local ticket) with clear acceptance criteria. |
 | `/work` | `work` | **Multi-Agent Execution** | Runs Builder -> Verifier -> Challenger loop (max 2 fix rounds) on a ticket and prepares a PR. |
 | `/test` | `test` | **Automated Browser E2E** | Runs headless browser subagent: validates rendering, console exceptions, responsive layout, and forms. |
 | `/test-unit` | `test-unit` | **Automated Unit & API Testing** | Configures and runs Vitest/Jest test suites, Zod schema validation, API contracts, and coverage gates. |
@@ -186,7 +186,7 @@ afs init                # Copies .agents/ and AGENTS.md (skips existing files un
 afs init --with-github  # Also copies .github/pull_request_template.md
 afs update              # Updates skills, rules, and AGENTS.md; leaves blueprint untouched
 afs status              # Checks installed skills and blueprint status
-agy                     # Launch Antigravity CLI -> /init or /onboard, then /research -> /plan -> /work
+agy                     # Launch Antigravity CLI -> /init or /onboard, then /research -> /ticket -> /work
 ```
 
 ### Option C: Clone Directly

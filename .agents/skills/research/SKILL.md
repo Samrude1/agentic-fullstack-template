@@ -8,7 +8,7 @@ description: >-
 
 # App Feature Research Skill (`/research`)
 
-This skill conducts a focused, read-only technical investigation before a ticket is created (`/plan`) or code is written (`/work`). It prevents wasted implementation effort and architectural drift.
+This skill conducts a focused, read-only technical investigation before a ticket is created (`/ticket`) or code is written (`/work`). It prevents wasted implementation effort and architectural drift.
 
 ---
 
@@ -46,5 +46,5 @@ Present a concise, structured brief:
 - **Risks & Edge Cases**: Key gotchas to handle
 - **Recommendation**: Best implementation or fix path
 
-Next step: Run `/plan` to create the GitHub ticket immediately.
+Next step: Run `/ticket` to create the GitHub ticket immediately.
 ```

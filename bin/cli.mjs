@@ -202,12 +202,14 @@ function cleanupLegacySkills(targetDir) {
   if (!fs.existsSync(targetSkillsDir)) return 0;
 
   const templateSkills = new Set(listSkillNames(TEMPLATE_ROOT));
+  const legacyAliases = new Set(['plan', 'app-plan']);
   let removed = 0;
 
   for (const entry of fs.readdirSync(targetSkillsDir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || !entry.name.startsWith('app-')) continue;
-    const unprefixed = entry.name.slice(4);
-    if (templateSkills.has(unprefixed)) {
+    if (!entry.isDirectory()) continue;
+    const isLegacyPrefixed =
+      entry.name.startsWith('app-') && templateSkills.has(entry.name.slice(4));
+    if (isLegacyPrefixed || legacyAliases.has(entry.name)) {
       fs.rmSync(path.join(targetSkillsDir, entry.name), { recursive: true, force: true });
       removed += 1;
     }

@@ -1,12 +1,12 @@
 ---
-name: plan
+name: ticket
 description: >-
   Turns a researched feature or requirement into a structured GitHub Issue (or local ticket fallback)
   with clear acceptance criteria, scope, and implementation steps. Use whenever the user wants to
-  create a ticket, plan a feature, or runs /plan.
+  create a ticket, plan a feature, or runs /ticket.
 ---
 
-# App Ticket Planning Skill (`/plan`)
+# App Ticket Planning Skill (`/ticket`)
 
 This skill converts a feature idea or `/research` brief into a crisp, testable ticket ready for `/work`.
 
@@ -28,7 +28,7 @@ This skill converts a feature idea or `/research` brief into a crisp, testable t
   - **Out of Scope**: Explicit guardrails to prevent scope creep.
 
 ### Step 3: Create the Ticket Immediately (No Confirmation Prompt)
-**Execute immediately** when `/plan` is invoked — do NOT ask the user for confirmation before creating the ticket.
+**Execute immediately** when `/ticket` is invoked — do NOT ask the user for confirmation before creating the ticket.
 1. Check if GitHub CLI is available and authenticated (`gh auth status`).
 2. **If `gh` is ready**:
    - Create the issue right away using `gh issue create --title "..." --body "..."` (add `--label bug` or `--label enhancement` only if that label exists in `gh label list`).
