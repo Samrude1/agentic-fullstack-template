@@ -19,8 +19,8 @@ This repository is a professional **Fullstack Web Application** development temp
    - Structured, streaming-first AI integration with token cost safeguards.
 3. **Context and Token Management**:
    - Keep sessions focused and compact.
-   - When the developer ends the session, execute `/save` (`memory`).
-   - When starting a fresh session, execute `/memory` (`memory`) and read only the 2–4 key files specified in `SESSION_STATE.md`.
+   - When the developer ends the session, execute `/save` (`save`).
+   - When starting a fresh session, execute `/recall` (`recall`) and read only the 2–4 key files specified in `SESSION_STATE.md`.
 
 ---
 
@@ -31,7 +31,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 ### Lifecycle & Quality Commands
 | Command | Skill | Purpose |
 | :--- | :--- | :--- |
-| `/memory`, `/start-session` | `memory` | Session start: read `SESSION_STATE.md` and deliver a concise 3-sentence kick-off debrief |
+| `/recall`, `/start-session` | `recall` | Session start: read `SESSION_STATE.md` and deliver a concise 3-sentence kick-off debrief |
 | `/init` | `init` | Initialize new app: *Grill-Me* interview, PRD & blueprint creation, project scaffold |
 | `/onboard`, `/audit` | `onboard` | Audit and reverse-engineer existing codebase, build blueprint |
 | `/research` | `research` | Investigate feature feasibility, codebase patterns, risks, and edge cases before coding |
@@ -44,7 +44,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 | `/ci`, `/pipeline` | `ci` | CI/CD pipeline setup: GitHub Actions, automated checks, PR gates, Dependabot |
 | `/docs`, `/doc` | `docs` | Studio documentation suite: Standard README, CHANGELOG, RUNBOOK, API docs, ADRs |
 | `/debug`, `/fix` | `debug` | Systematic diagnostics: root cause analysis, fix proposal, `KNOWN_BUGS.md` logging |
-| `/save`, `/checkpoint` | `memory` | Session end: summarize state, define next task, save handoff context |
+| `/save`, `/checkpoint` | `save` | Session end: summarize state, define next task, save handoff context |
 | `/build`, `/deploy` | `deploy` | Production build, deployment packaging (Vercel, Netlify, Docker, GitHub Pages) |
 
 ### Specialized Domain Commands
@@ -64,7 +64,7 @@ The agent must activate the corresponding skill (`.agents/skills/<skill-name>/SK
 
 ```mermaid
 graph TD
-    A["🌅 Start Session: /memory"] --> R["🔍 Research: /research"]
+    A["🌅 Start Session: /recall"] --> R["🔍 Research: /research"]
     R --> P["📋 Create Ticket: /ticket"]
     P --> B["🔨 Build & Challenge: /work (Builder ↔ Challenger)"]
     B --> C["🧪 Verification: /test & /test-unit"]

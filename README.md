@@ -22,7 +22,7 @@ Most AI-generated codebases fail in production not because the model writes bad 
 
 | Problem in Modern AI Development | How This System Solves It | Concrete Mechanism |
 | :--- | :--- | :--- |
-| **Context Window Degradation ("Context Rot")** | **Targeted State Handoff (`memory`)**: Reads only 2–4 essential blueprint files per session via `SESSION_STATE.md`. | **Minimizes token waste** by loading targeted state instead of re-reading the entire repo. |
+| **Context Window Degradation ("Context Rot")** | **Targeted State Handoff (`recall`, `save`)**: Reads only 2–4 essential blueprint files per session via `SESSION_STATE.md`. | **Minimizes token waste** by loading targeted state instead of re-reading the entire repo. |
 | **Architectural & Design Drift** | **Single Source of Truth (`.agents/blueprint/`)**: CSS `:root` design tokens, component rules, and unified Zod envelopes. | **Enforces consistent styling and API contracts** across multi-session sprints. |
 | **Security & Compliance Blindspots** | **Shift-Left Security Scanner (`security`)**: Built-in OWASP Top 10 checks, secret leak detection, and parameterized queries. | **Catches common vulnerabilities** and unvalidated payloads before code is merged. |
 | **Unverified AI Changes** | **Bounded Challenger & CI Gates (`work`, `ci`)**: Clean-context Challenger review (max 2x) + GitHub Actions CI. | **Blocks broken builds, failing tests, and missing criteria** before opening a PR. |
@@ -35,7 +35,7 @@ Most AI-generated codebases fail in production not because the model writes bad 
 .agents/
 ├── blueprint/          # 📌 Single Source of Truth (PRD, Architecture, Style, Status, Security)
 ├── rules/              # 🛡️ Non-Negotiable Fullstack Development Standards
-└── skills/             # ⚡ 21 Autonomous Agent Capabilities (Execution Workflows)
+└── skills/             # ⚡ 22 Autonomous Agent Capabilities (Execution Workflows)
 ```
 
 1. **Persistent Single Source of Truth (`.agents/blueprint/`)**:
@@ -43,7 +43,7 @@ Most AI-generated codebases fail in production not because the model writes bad 
 2. **Deterministic Governance (`.agents/rules/fullstack-dev.md`)**:
    Hard constraints that the agent cannot violate: mandatory Zod input validation, standardized `{ success, data, error }` response envelopes, parameterized queries, and mobile-first WCAG 2.1 AA accessibility.
 3. **Autonomous Execution Skills (`.agents/skills/`)**:
-   21 structured capabilities equipped with validation checklists, error recovery, and tool invocations.
+   22 structured capabilities equipped with validation checklists, error recovery, and tool invocations.
 
 ---
 
@@ -53,7 +53,7 @@ A disciplined development cycle that maintains high engineering velocity while g
 
 ```mermaid
 graph TD
-    A["🌅 1. /memory<br/>(Restore minimal context: 2–4 files)"] --> R["🔍 2. /research<br/>(Investigate patterns, risks & scope)"]
+    A["🌅 1. /recall<br/>(Restore minimal context: 2–4 files)"] --> R["🔍 2. /research<br/>(Investigate patterns, risks & scope)"]
     R --> P["📋 3. /ticket<br/>(Create GitHub Issue or local ticket)"]
     P --> B["🔨 4. /work<br/>(Builder ↔ Challenger loop, max 2x)"]
     B --> C["🧪 5. Verification<br/>(/test browser & /test-unit API)"]
@@ -66,7 +66,7 @@ graph TD
 
 ### ⚡ Fast Track vs. Full Loop
 
-You don't need all 21 skills for every edit — match the workflow to the task size:
+You don't need all 22 skills for every edit — match the workflow to the task size:
 - **Small tweak or quick fix** (e.g., button color, typo, single-file bug): Ask the agent directly, or run `/debug` → `/test`.
 - **New feature or multi-file change**: Run the 3-stage ticket loop: `/research` → `/ticket` → `/work`.
 - **New or existing project setup**: Run `/init` (greenfield) or `/onboard` (existing codebase).
@@ -93,12 +93,12 @@ You don't need all 21 skills for every edit — match the workflow to the task s
 
 ## ⚡ Complete Agent Skills & Slash Command Matrix
 
-The system arms your AI coding assistant with **21 production skills** divided into lifecycle automation and specialized engineering domains:
+The system arms your AI coding assistant with **22 production skills** divided into lifecycle automation and specialized engineering domains:
 
-### 🔄 Lifecycle & Governance Skills (14 skills, 15 commands)
+### 🔄 Lifecycle & Governance Skills (15 skills)
 | Command | Skill | Domain / Scope | Technical Deliverables |
 | :--- | :--- | :--- | :--- |
-| `/memory` | `memory` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
+| `/recall` | `recall` | **Session Bootstrapping** | Restores state from `SESSION_STATE.md`; loads only 2–4 targeted files to preserve context window. |
 | `/init` | `init` | **Project Initialization** | Executes interactive 6-question *Grill-Me* interview, writes blueprint, scaffolds stack. |
 | `/onboard` | `onboard` | **Codebase Discovery** | Audits legacy or existing repositories; reverse-engineers full `.agents/blueprint/` specifications. |
 | `/research` | `research` | **Feature Research** | Investigates codebase patterns, affected modules, risks, and edge cases before creating a ticket. |
@@ -111,7 +111,7 @@ The system arms your AI coding assistant with **21 production skills** divided i
 | `/debug` | `debug` | **Systematic Diagnostics** | Root-cause analysis for hydration mismatches, auth errors, CORS, and logs to `KNOWN_BUGS.md`. |
 | `/review` | `review` | **Quality Assurance** | Audits code against WCAG 2.1 AA, Core Web Vitals, modularity, and style drift. |
 | `/optimize` | `optimize` | **Codebase Refactoring** | Untangles spaghetti code, breaks monolithic files into single-responsibility units, and optimizes architecture. |
-| `/save` | `memory` | **Session Handoff** | Analyzes session delta, updates `SESSION_STATE.md`, records dev log, and prepares fresh handoff. |
+| `/save` | `save` | **Session Handoff** | Analyzes session delta, updates `SESSION_STATE.md`, records dev log, and prepares fresh handoff. |
 | `/build` | `deploy` | **Production Packaging** | Validates production builds, generates containerization configs (Docker), and prepares deployment assets. |
 
 ### 🛠️ Specialized Engineering Domain Skills (7)

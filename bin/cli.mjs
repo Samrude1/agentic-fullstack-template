@@ -202,7 +202,7 @@ function cleanupLegacySkills(targetDir) {
   if (!fs.existsSync(targetSkillsDir)) return 0;
 
   const templateSkills = new Set(listSkillNames(TEMPLATE_ROOT));
-  const legacyAliases = new Set(['plan', 'app-plan']);
+  const legacyAliases = new Set(['plan', 'app-plan', 'memory', 'app-memory']);
   let removed = 0;
 
   for (const entry of fs.readdirSync(targetSkillsDir, { withFileTypes: true })) {
