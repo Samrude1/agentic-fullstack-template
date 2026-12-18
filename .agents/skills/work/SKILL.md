@@ -24,12 +24,12 @@ graph LR
 ## Workflow
 
 ### Step 1: Load Ticket & Prepare Branch
-1. **If a GitHub issue number is given** (e.g. `/work #12` or `/work 12`) and `gh` is authenticated:
+1. **If a GitHub issue number is given** (e.g. `/work #12`, `/work 12`) **or `/work` is run right after `/plan` created an issue in this conversation**:
    - Fetch details: `gh issue view <num> --json number,title,body,labels`.
-   - Ensure a clean working tree (warn user if unrelated uncommitted changes exist).
-   - Create/checkout a feature branch: `git checkout -b feat/issue-<num>-<short-slug>` (or `fix/issue-<num>-<short-slug>`).
+   - Ensure a clean working tree (warn user only if unrelated uncommitted changes exist).
+   - Create/checkout a feature branch: `git checkout -b feat/issue-<num>-<short-slug>` (or `fix/issue-<num>-<short-slug>` for bugs).
 2. **If a local ticket ID is given** (e.g. `T-001` in `.agents/blueprint/TICKETS.md`) or a free-text task:
-   - Read the ticket/task requirements and work on the current or a new feature branch as appropriate.
+   - Read the ticket/task requirements and create/checkout a feature branch (`feat/...` or `fix/...`) if on `main` and a git repo is initialized.
 
 ### Step 2: Builder Phase
 - Follow `.agents/rules/fullstack-dev.md` and `.agents/blueprint/STYLE_GUIDE.md` (if present).
@@ -65,8 +65,10 @@ Invoke a fresh `research` subagent (clean context — it must **not** inherit th
   - **Hard cap: Maximum 2 fix iterations.**
   - If `BLOCKER` issues remain after 2 fix rounds, **stop**, summarize what was fixed and what remains blocked, and ask the user how to proceed.
 
-### Step 6: Handoff & Pull Request
+### Step 6: Commit, Push & Open Pull Request
 1. If `.agents/blueprint/TICKETS.md` was used, mark the ticket `DONE`.
-2. Summarize changes, Verifier results, and Challenger verdict (including any non-blocking `NOTE`s).
-3. **If on a feature branch and `gh` is available**:
-   - Ask or push the branch and create a PR (`gh pr create --title "..." --body "Closes #<num> ..."`), or provide the exact command if the user prefers to review locally first.
+2. **If in a git repo with a remote and `gh` is authenticated**:
+   - Stage and commit the changes cleanly (e.g., `feat: ...` or `fix: ...`).
+   - Push the feature branch (`git push -u origin <branch>`).
+   - **Immediately open the Pull Request** (`gh pr create --title "<title>" --body "<summary>\n\nCloses #<num>"`) so it lands directly in the repo's PR list — do NOT stop to ask permission before creating the PR.
+3. Return the PR URL, summary of changes, Verifier results, and Challenger verdict (including any non-blocking `NOTE`s).

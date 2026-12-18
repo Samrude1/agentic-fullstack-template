@@ -14,9 +14,10 @@ This skill conducts a focused, read-only technical investigation before a ticket
 
 ## Workflow
 
-### Step 1: Understand the Target Feature
-- Identify what the user wants to research (feature idea, bug, integration, or refactor).
-- Check `.agents/blueprint/PRD.md` and `.agents/blueprint/ARCHITECTURE.md` (if present) to verify how the request fits existing product goals and tech stack.
+### Step 1: Classify & Understand the Target
+- Classify the request as **`feature`** or **`bug`** (from `/research bug ...`, `/research feature ...`, or context).
+- For a **feature**: check `.agents/blueprint/PRD.md` and `.agents/blueprint/ARCHITECTURE.md` (if present) to verify how it fits product goals and stack.
+- For a **bug**: identify expected vs. actual behavior, reproduction path, and root-cause candidates.
 
 ### Step 2: Explore the Codebase (Read-Only)
 - For broad codebase surveys, delegate to a `research` subagent; for targeted lookups, search directly.
@@ -33,16 +34,17 @@ This skill conducts a focused, read-only technical investigation before a ticket
 Present a concise, structured brief:
 
 ```markdown
-## 🔍 Research Brief: <Feature Name>
+## 🔍 Research Brief: <Title>
 
-- **Goal & Fit**: How it aligns with `PRD.md` / current architecture
+- **Type**: `feature` | `bug`
+- **Goal / Root Cause**: How it aligns with `PRD.md` (or what is failing and why)
 - **Reusable Patterns**: Existing files/utilities to build upon
 - **Affected Areas**:
   - Frontend: ...
   - Backend / API: ...
   - Data / Schema: ...
 - **Risks & Edge Cases**: Key gotchas to handle
-- **Recommendation**: Best implementation path
+- **Recommendation**: Best implementation or fix path
 
-Next step: Run `/plan` to turn this into a ticket.
+Next step: Run `/plan` to create the GitHub ticket immediately.
 ```
